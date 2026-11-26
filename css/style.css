@@ -243,6 +243,44 @@ nav a {
   outline-offset: 3px;
 }
 
+/* Language dropdown */
+
+.language-selector {
+  position: relative;
+}
+
+#language-menu {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  right: 0;
+  min-width: 10rem;
+  padding: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
+}
+
+#language-menu button {
+  width: 100%;
+  text-align: right;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+}
+
+#language-menu button:hover {
+  background: var(--hover);
+}
+
+#language-menu button[aria-current="true"]::after {
+  content: "✓";
+  float: right;
+}
+
+.language-button[aria-expanded="true"] {
+  font-weight: 500;
+}
+
 /* Responsive */
 
 @media (max-width: 600px) {
