@@ -52,6 +52,15 @@
   --page-padding: 4rem;
 }
 
+:root[data-theme="dark"] {
+  --bg: #0e0f10;
+  --text: #f2f2f2;
+  --muted-text: #555;
+  --border: #ddd;
+  --font-sans: "HankenGrotesk", sans-serif;
+  --font-mono: "JettBrainsMono", "M PLUS 1 Code", monospace;
+}
+
 /* Reset and base */
 
 *, *::before, *::after {
@@ -241,6 +250,14 @@ nav a {
 :focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 3px;
+}
+
+/* Theme */
+
+.theme-toggle img {
+  width: 24px;
+  height: 24px;
+  transform: translateY(0.2rem);
 }
 
 /* Responsive */
