@@ -1,0 +1,256 @@
+/* Fonts declaration */
+
+@font-face {
+  font-family: 'MPLUS1Code';
+  src: url('assets/fonts/MPLUS1Code-Medium.woff2') format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MPLUS1Code';
+  src: url('assets/fonts/MPLUS1Code-Regular.woff2') format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrainsMono';
+  src: url('assets/fonts/JettBrainsMono-Regular.woff2') format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrainsMono';
+  src: url('assets/fonts/JettBrainsMono-Medium.woff2') format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'HankenGrotesk';
+  src: url('assets/fonts/HankenGrotesk-Regular.woff2') format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Variables */
+
+:root {
+  --bg: #fcfcfa;
+  --text: #111;
+  --muted-text: #555;
+  --border: #ddd;
+  --font-sans: "HankenGrotesk", sans-serif;
+  --font-mono: "JettBrainsMono", "M PLUS 1 Code", monospace;
+  --page-padding: 4rem;
+}
+
+/* Reset and base */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body, h1, p, ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font-family: var(--font-mono);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* Layout */
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 var(--page-padding);
+  padding-bottom: 8rem;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding-bottom: 2rem;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  main {
+    padding-bottom: 1rem;
+  }
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem var(--page-padding);
+}
+
+nav ul {
+  display: flex;
+  gap: 1rem;
+  color: gray;
+  letter-spacing: -1px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 1rem;
+  padding-bottom: 2px;
+}
+
+footer p {
+  letter-spacing: -1px;
+  font-size: 15px;
+}
+
+.footer ul {
+  display: flex;
+  flex-direction: row;
+  gap: 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  letter-spacing: -1px;
+}
+
+/* Typography and links */
+
+h1 {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 2.5rem;
+  line-height: 1.1;
+  max-width: 12ch;
+  padding-bottom: 10px;
+}
+
+@media (min-width: 768px) {
+  h1 {
+    font-size: 3.5rem;
+    max-width: 32ch;
+  }
+}
+
+@media (min-width: 1200px) {
+  h1 {
+    font-size: 4rem;
+    max-width: 40ch;
+  }
+}
+
+main p {
+  color: var(--text-muted);
+  max-width: 40ch;
+  padding-bottom: 10px;
+  color: gray;
+}
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  padding-bottom: 4px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 2px;
+  background-color: gray;
+  border-radius: 999px;
+}
+
+.link img {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+  transform: translateY(0.1em);
+}
+
+nav a {
+  color: var(--text-muted);
+  max-width: 40ch;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.home {
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+
+/* Keyboard highlight for people that nav with kb */
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  :root {
+    --page-padding: 1.5rem;
+  }
+
+  nav ul {
+    gap: 1rem;
+  }
+}
